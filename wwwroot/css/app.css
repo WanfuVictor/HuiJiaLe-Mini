@@ -1,0 +1,372 @@
+/* 回家了 App - 统一样式 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #F5F5F5;
+}
+
+/* 主容器 */
+.container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: #F5F5F5;
+}
+
+/* 内容区域 */
+.content {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    align-self: stretch;
+    overflow-y: auto;
+    padding: 15px;
+    padding-bottom: 80px;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ========== 通用组件样式 ========== */
+
+/* 页面标题 */
+.page-title {
+    text-align: center;
+    padding: 15px 0;
+}
+
+.page-title h1 {
+    font-size: 40px;
+    color: #2E7D32;
+    font-weight: bold;
+    margin: 0;
+}
+
+.page-title .subtitle {
+    font-size: 18px;
+    color: #4CAF50;
+    margin-top: 5px;
+}
+
+/* 白色卡片 */
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 15px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+/* 信息项 */
+.info-item {
+    margin: 12px 0;
+    padding: 15px;
+    background: #F5F5F5;
+    border-radius: 12px;
+    border-left: 5px solid #4CAF50;
+}
+
+.info-item.warning {
+    background: #FFF8E1;
+    border-left-color: #FF9800;
+}
+
+.info-label {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.info-value {
+    font-size: 28px;
+    color: #333;
+    font-weight: bold;
+}
+
+/* SOS 按钮 */
+.sos-button {
+    display: block;
+    width: 100%;
+    padding: 25px;
+    margin: 20px 0;
+    background: linear-gradient(135deg, #F44336 0%, #D32F2F 100%);
+    border: none;
+    border-radius: 16px;
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(244, 67, 54, 0.4);
+    text-align: center;
+}
+
+.sos-button .icon {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* 底部提示 */
+.footer-hint {
+    text-align: center;
+    padding: 15px;
+    color: #666;
+    font-size: 16px;
+}
+
+/* ========== 统一卡片样式 ========== */
+
+/* 基础卡片样式（三个页面共用） */
+.card,
+.contact-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 15px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    box-sizing: border-box;
+}
+
+/* 联系人列表容器 */
+.contact-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* 联系人卡片 - 更紧凑的布局 */
+.contact-card {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 12px;
+    padding: 16px 18px;
+    width: 100%;
+}
+
+.contact-avatar {
+    width: 56px;
+    height: 56px;
+    background: #E8F5E9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.contact-detail {
+    flex: 1;
+    min-width: 0;
+}
+
+.contact-name {
+    font-size: 22px;
+    color: #333;
+    font-weight: bold;
+}
+
+.contact-relation {
+    font-size: 14px;
+    color: #666;
+    margin-top: 2px;
+}
+
+.contact-phone {
+    font-size: 14px;
+    color: #999;
+    margin-top: 2px;
+}
+
+.call-button {
+    background: #4CAF50;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* ========== 编辑页面 ========== */
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.card-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+}
+
+.save-btn {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add-btn {
+    background: #E8F5E9;
+    color: #4CAF50;
+    border: 2px solid #4CAF50;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form-group {
+    margin: 12px 0;
+}
+
+.form-group label {
+    display: block;
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 14px;
+    font-size: 22px;
+    border: 2px solid #DDD;
+    border-radius: 10px;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #4CAF50;
+    outline: none;
+}
+
+/* 联系人编辑项 */
+.contact-edit-item {
+    background: #F9F9F9;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 12px 0;
+}
+
+.contact-edit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.contact-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: #4CAF50;
+    color: white;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.delete-btn {
+    background: #FF5252;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.form-row {
+    display: flex;
+    gap: 10px;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+/* ========== 底部 Tab ========== */
+
+.bottom-tabs {
+    display: flex;
+    background: white;
+    border-top: 1px solid #EEE;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    height: 70px;
+}
+
+.tab {
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tab.active {
+    color: #4CAF50;
+    background: #E8F5E9;
+}
+
+.tab-icon {
+    font-size: 28px;
+    margin-bottom: 4px;
+}
+
+.tab-text {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* ========== 调试样式（已禁用） ========== */
+
+/* 强制所有卡片占满宽度 */
+.content,
+.content > div,
+.card,
+.contact-card {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+/* 联系人卡片强制拉伸 */
+.contact-card {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    align-self: stretch;
+}

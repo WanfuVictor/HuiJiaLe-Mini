@@ -1,0 +1,242 @@
+@page "/"
+@inject DatabaseService Database
+@using HuiJiaLe.Mini.Models
+
+<div class="container">
+    <div class="content">
+        @if (activeTab == "home")
+        {
+            <!-- 首页 -->
+            <div class="page-title">
+                <h1>🏠 回家了</h1>
+                <div class="subtitle">让每一位老人都能平安回家</div>
+            </div>
+            
+            <div class="card">
+                <div class="info-item">
+                    <div class="info-label">姓名</div>
+                    <div class="info-value">@profile.Name</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">家庭住址</div>
+                    <div class="info-value">@profile.Address</div>
+                </div>
+                @if (!string.IsNullOrEmpty(profile.MedicalInfo))
+                {
+                    <div class="info-item warning">
+                        <div class="info-label">⚠️ 特殊情况</div>
+                        <div class="info-value">@profile.MedicalInfo</div>
+                    </div>
+                }
+            </div>
+            
+            <button class="sos-button" @onclick="CallEmergency">
+                <span class="icon">📞</span>
+                一键紧急呼叫
+            </button>
+            
+            <div class="footer-hint">
+                如果您看到这位老人，请帮忙联系家人 ❤️
+            </div>
+        }
+        else if (activeTab == "contacts")
+        {
+            <!-- 联系人页面 -->
+            <div class="page-title">
+                <h1>👨‍👩‍👧‍👦 紧急联系人</h1>
+            </div>
+            
+            <div class="contact-list">
+                @foreach (var contact in contacts)
+                {
+                    <div class="card contact-card" @onclick="() => CallPhone(contact.Phone)">
+                        <div class="contact-avatar">@GetContactIcon(contact.Relation)</div>
+                        <div class="contact-detail">
+                            <div class="contact-name">@contact.Name</div>
+                            <div class="contact-relation">@contact.Relation</div>
+                            <div class="contact-phone">@contact.Phone</div>
+                        </div>
+                        <div class="call-button">📞 拨打</div>
+                    </div>
+                }
+            </div>
+            
+            <div class="footer-hint">点击卡片即可拨打电话</div>
+        }
+        else if (activeTab == "edit")
+        {
+            <!-- 编辑页面 -->
+            <div class="page-title">
+                <h1>✏️ 编辑信息</h1>
+            </div>
+            
+            <!-- 个人信息 -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">👤 个人信息</span>
+                    <button class="save-btn" @onclick="SaveProfile">💾 保存</button>
+                </div>
+                
+                <div class="form-group">
+                    <label>姓名 *</label>
+                    <input type="text" @bind="profile.Name" placeholder="请输入姓名" />
+                </div>
+                <div class="form-group">
+                    <label>家庭住址 *</label>
+                    <textarea @bind="profile.Address" placeholder="请输入详细地址" rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>特殊情况（选填）</label>
+                    <textarea @bind="profile.MedicalInfo" placeholder="如：高血压、糖尿病、行动不便等" rows="2"></textarea>
+                </div>
+            </div>
+            
+            <!-- 联系人 -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">📞 紧急联系人</span>
+                    <div style="display: flex; gap: 10px;">
+                        @if (contacts.Count < 5)
+                        {
+                            <button class="add-btn" @onclick="AddContact">+ 添加</button>
+                        }
+                        <button class="save-btn" @onclick="SaveContacts">💾 保存</button>
+                    </div>
+                </div>
+                
+                @for (int i = 0; i < contacts.Count; i++)
+                {
+                    var index = i;
+                    <div class="contact-edit-item">
+                        <div class="contact-edit-header">
+                            <span class="contact-number">@(index + 1)</span>
+                            @if (contacts.Count > 1)
+                            {
+                                <button class="delete-btn" @onclick="() => RemoveContact(index)">删除</button>
+                            }
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label>姓名</label>
+                                <input type="text" @bind="contacts[index].Name" placeholder="联系人姓名" />
+                            </div>
+                            <div class="form-group flex-1">
+                                <label>关系</label>
+                                <select @bind="contacts[index].Relation">
+                                    <option value="女儿">女儿</option>
+                                    <option value="儿子">儿子</option>
+                                    <option value="老伴">老伴</option>
+                                    <option value="孙子">孙子</option>
+                                    <option value="孙女">孙女</option>
+                                    <option value="邻居">邻居</option>
+                                    <option value="其他">其他</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>电话</label>
+                            <input type="tel" @bind="contacts[index].Phone" placeholder="手机号码" />
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+    
+    <!-- 底部 Tab 导航 -->
+    <div class="bottom-tabs">
+        <div class="tab @(activeTab == "home" ? "active" : "")" @onclick='() => SwitchTab("home")'>
+            <div class="tab-icon">🏠</div>
+            <div class="tab-text">首页</div>
+        </div>
+        <div class="tab @(activeTab == "contacts" ? "active" : "")" @onclick='() => SwitchTab("contacts")'>
+            <div class="tab-icon">📞</div>
+            <div class="tab-text">联系人</div>
+        </div>
+        <div class="tab @(activeTab == "edit" ? "active" : "")" @onclick='() => SwitchTab("edit")'>
+            <div class="tab-icon">✏️</div>
+            <div class="tab-text">编辑</div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string activeTab = "home";
+    private ElderProfile profile = new();
+    private List<EmergencyContact> contacts = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadDataAsync();
+    }
+
+    private async Task LoadDataAsync()
+    {
+        profile = await Database.GetProfileAsync();
+        contacts = await Database.GetContactsAsync();
+    }
+
+    private void SwitchTab(string tab)
+    {
+        activeTab = tab;
+        StateHasChanged();
+    }
+
+    private void CallEmergency()
+    {
+        if (contacts.Any()) CallPhone(contacts.First().Phone);
+    }
+
+    private void CallPhone(string phone)
+    {
+        try { PhoneDialer.Open(phone); } catch { }
+    }
+
+    private string GetContactIcon(string relation)
+    {
+        return relation switch
+        {
+            "女儿" => "👧", "儿子" => "👦", "老伴" => "👴",
+            "邻居" => "👩", "孙子" => "👦", "孙女" => "👧", _ => "👤"
+        };
+    }
+
+    private async Task SaveProfile()
+    {
+        if (string.IsNullOrWhiteSpace(profile.Name)) { await ShowAlert("提示", "请输入姓名"); return; }
+        if (string.IsNullOrWhiteSpace(profile.Address)) { await ShowAlert("提示", "请输入家庭住址"); return; }
+        await Database.SaveProfileAsync(profile);
+        await ShowAlert("✅ 成功", "个人信息已保存");
+    }
+
+    private async Task SaveContacts()
+    {
+        var valid = contacts.Where(c => !string.IsNullOrWhiteSpace(c.Name) && !string.IsNullOrWhiteSpace(c.Phone)).ToList();
+        if (!valid.Any()) { await ShowAlert("提示", "请至少填写一个联系人"); return; }
+        await Database.SaveContactsAsync(valid);
+        contacts = valid;
+        await ShowAlert("✅ 成功", "联系人已保存");
+    }
+
+    private void AddContact() { contacts.Add(new EmergencyContact { Relation = "女儿" }); }
+
+    private async Task RemoveContact(int index)
+    {
+        if (contacts.Count > 1)
+        {
+            if (contacts[index].Id > 0) await Database.DeleteContactAsync(contacts[index].Id);
+            contacts.RemoveAt(index);
+        }
+    }
+
+    private async Task ShowAlert(string title, string message)
+    {
+        await MainThread.InvokeOnMainThreadAsync(async () =>
+        {
+            var page = Microsoft.Maui.Controls.Application.Current?.Windows?.FirstOrDefault()?.Page;
+            if (page != null) await page.DisplayAlertAsync(title, message, "确定");
+        });
+    }
+}
