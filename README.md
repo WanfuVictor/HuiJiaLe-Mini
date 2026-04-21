@@ -1,4 +1,4 @@
-# 回家了 · HuiJiaLe
+# 回家了 · HuiJiaLe - 精简版
 
 > 让每一位老人都能平安回家
 
@@ -50,26 +50,14 @@
 
 ---
 
-## 🎯 我的期望
-
-如果这个 App 能：
-
-1. 让更多人关注弱势老人群体
-2. 唤醒手机厂商把这个功能内置
-3. 引发社会对银发经济的关注
-
-那就值了。
-
----
-
 ## 🚀 快速开始
 
 ```bash
 # 克隆项目
-git clone https://github.com/WanfuVictor/HuiJiaLe.git
+git clone https://github.com/WanfuVictor/HuiJiaLe-Mini.git
 
-# 进入精简版目录
-cd HuiJiaLe/HuiJiaLe.Mini
+# 进入目录
+cd HuiJiaLe-Mini
 
 # 编译运行
 dotnet restore
@@ -88,7 +76,7 @@ MIT License - 永久免费开源
 
 **万福 · 百草油团队**
 
-- GitHub: @WanfuVictor
+- GitHub: [@WanfuVictor](https://github.com/WanfuVictor)
 - 公司: 广西万福深度科技有限公司
 
 ---
